@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simple web attendance sheet with localStorage saving">
+    <title>Team Attendance Sheet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Team Attendance</h1>
+            <!-- <p class="subtitle">Daily Attendance.</p> -->
+        </header>
+
+        <div class="controls">
+            <button id="addRowBtn" class="primary-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add Date
+            </button>
+            <button id="clearDataBtn" class="danger-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Clear All Data
+            </button>
+        </div>
+
+        <div class="table-card">
+            <div class="table-responsive">
+                <table id="attendanceTable">
+                    <thead>
+                        <tr>
+                            <th class="date-col">Date</th>
+                            <th>Prathmesh</th>
+                            <th>Supriya</th>
+                            <th>Shardul</th>
+                            <th>Om</th>
+                            <th>Aradhya</th>
+                            <th>Harsh</th>
+                            <th>Arnav</th>
+                            <th>Pankaj</th>
+                            <th>Chiru</th>
+                            <th class="actions-col"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceBody">
+                        <!-- Rows will be injected here via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="emptyState" class="empty-state hidden">
+                <div class="empty-icon">📝</div>
+                <h3>No attendance records</h3>
+                <p>Click "Add Date" to start tracking attendance.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">Saved successfully!</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
